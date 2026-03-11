@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+Thambi+2:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Orbitron:wght@400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-dark: #0A0A1A;
+  --primary: #FF6B00;
+  --primary-glow: rgba(255, 107, 0, 0.3);
+  --secondary: #FFD700;
+  --text-main: #FFFFFF;
+  --text-muted: #AAAACC;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'DM Sans', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Background Animated Gradient Mesh */
+.bg-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(255, 107, 0, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(255, 215, 0, 0.05) 0%, transparent 50%);
+  animation: bg-pulse 15s ease-in-out infinite alternate;
+}
+
+@keyframes bg-pulse {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+@layer components {
+  /* Glassmorphism Card Base */
+  .glass-card {
+    @apply relative overflow-hidden rounded-2xl;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border-color: var(--primary-glow);
+    box-shadow: 0 8px 32px rgba(255, 107, 0, 0.15);
+    transform: translateY(-4px);
+  }
+
+  /* Specific Interactive Card */
+  .topic-card {
+    @apply glass-card p-6 flex flex-col items-center justify-center text-center cursor-pointer;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary text-white font-heading tracking-wider py-3 px-6 rounded-xl relative overflow-hidden transition-all duration-300;
+    box-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+  }
+
+  .btn-primary:hover {
+    @apply bg-[#ff8533];
+    box-shadow: 0 0 25px rgba(255, 107, 0, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+  
+  /* Typography Classes */
+  .font-tamil {
+    font-family: 'Baloo Thambi 2', system-ui, sans-serif;
+  }
+  
+  .heading-glow {
+    text-shadow: 0 0 10px rgba(255, 107, 0, 0.5);
+  }
+}
+
+/* Custom Scrollbar for Dark Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05050f;
+}
+::-webkit-scrollbar-thumb {
+  background: #333344;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
